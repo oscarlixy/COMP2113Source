@@ -1,0 +1,20 @@
+calc.o: calc.cpp gcd.h lcm.h
+	g++ -c $<
+#g++ -c calc.cpp
+
+gcd.o: gcd.cpp gcd.h
+	g++ -c $<
+#g++ -c gcd.cpp
+
+lcm.o: lcm.cpp lcm.h 
+	g++ -c $<
+#g++ -c lcm.cpp
+
+calc:calc.o gcd.o lcm.o 
+	g++ $^ -o $@
+#g++ calc.o gcd.o lcm.o -o calc
+
+clean:
+	rm -f calc calc.o lcm.o gcd.o
+
+.PHONY: clean
